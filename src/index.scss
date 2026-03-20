@@ -1,0 +1,156 @@
+:root {
+  font-family: 'Roboto', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #000000 !important;
+  color: #e8f5e9 !important;
+}
+
+html {
+  background: #000000 !important;
+}
+
+#root {
+  background: transparent !important;
+  min-height: 100vh;
+}
+
+// ── Emerald Dark Palette ───────────────────────────────────────────────
+$emerald-50:  #ecfdf5;
+$emerald-100: #d1fae5;
+$emerald-200: #a7f3d0;
+$emerald-300: #6ee7b7;
+$emerald-400: #34d399;
+$emerald-500: #10b981;   // primary
+$emerald-600: #059669;   // primary dark
+$emerald-700: #047857;
+$emerald-800: #065f46;
+$emerald-900: #064e3b;
+
+$dark-bg:        #000000;
+$dark-surface:   #000000;
+$dark-paper:     rgba(0, 0, 0, 0.92);
+$dark-card:      rgba(16, 185, 129, 0.04);
+$dark-border:    rgba(16, 185, 129, 0.15);
+$dark-border-hover: rgba(16, 185, 129, 0.45);
+
+$primary:        $emerald-500;
+$primary-dark:   $emerald-600;
+$primary-light:  $emerald-400;
+$primary-glow:   rgba(16, 185, 129, 0.25);
+
+$text-primary:   #e8f5e9;
+$text-secondary: rgba(167, 243, 208, 0.7);
+$text-muted:     rgba(167, 243, 208, 0.4);
+
+// ── Global glass utility ──────────────────────────────────────────────
+.glass {
+  background: rgba(10, 28, 18, 0.6) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid $dark-border !important;
+}
+
+// ── Theme classes applied to body ────────────────────────────────────
+.dark-theme {
+  background-color: #000000;
+  color: $text-primary;
+
+  .MuiPaper-root {
+    background-color: rgba(0, 0, 0, 0.92);
+  }
+
+  .MuiCard-root {
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid $dark-border;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .MuiAppBar-root {
+    background: rgba(0, 0, 0, 0.95) !important;
+    border-bottom: 1px solid $dark-border !important;
+    backdrop-filter: blur(16px) !important;
+  }
+
+  a {
+    color: $emerald-400;
+    &:hover { color: $emerald-300; }
+  }
+}
+
+// ── Light theme (kept for completeness, forced dark) ─────────────────
+.light-theme {
+  background-color: #f0fdf4;
+  color: #052e16;
+
+  .MuiPaper-root {
+    background-color: #ffffff;
+  }
+}
+
+// ── Scrollbar styling ─────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $emerald-700;
+  border-radius: 3px;
+
+  &:hover {
+    background: $emerald-500;
+  }
+}
+
+// ── Selection highlight ───────────────────────────────────────────────
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: $emerald-100;
+}
+
+// ── Keyframe animations ───────────────────────────────────────────────
+@keyframes pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+@keyframes emeraldGlow {
+  0%   { box-shadow: 0 0 8px rgba(16, 185, 129, 0.3); }
+  50%  { box-shadow: 0 0 22px rgba(16, 185, 129, 0.6); }
+  100% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.3); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
